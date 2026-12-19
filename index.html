@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101b35">
+<title>HISTORY QUEST | 歴史を冒険しよう</title>
+<style>
+:root{--bg:#0c1429;--panel:#172440;--panel2:#203254;--ink:#f4f7ff;--muted:#aebbd4;--pink:#ff83c4;--blue:#69c9ff;--gold:#ffd477;--line:#344568}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif;background:radial-gradient(ellipse at 50% -20%,#344d7b 0,#172746 35%,#0c1429 78%);min-height:100vh}
+header{max-width:1180px;margin:auto;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:1000;letter-spacing:.08em;font-size:clamp(20px,4vw,30px)}.brand span{color:var(--gold)}.tag{color:var(--muted);font-size:12px;letter-spacing:.16em}
+button,input{font:inherit}button{cursor:pointer;border:0;border-radius:14px;padding:11px 16px;font-weight:800;color:#111b32;background:linear-gradient(135deg,#ffe39c,#ffbd68);box-shadow:0 5px 0 #9c673a;transition:.15s}button:hover{transform:translateY(-2px)}button:active{transform:translateY(3px);box-shadow:none}.ghost{background:#263858;color:var(--ink);box-shadow:0 4px 0 #101b31;border:1px solid #43577d}.wrap{max-width:1180px;margin:auto;padding:8px 24px 60px}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:stretch}.welcome,.mascots,.panel{background:linear-gradient(145deg,#1c2d4d,#14213b);border:1px solid #3a5078;border-radius:26px;box-shadow:0 18px 45px #050b1980}.welcome{padding:30px;position:relative;overflow:hidden}.eyebrow{color:var(--gold);font-weight:900;letter-spacing:.2em;font-size:12px}.welcome h1{font-size:clamp(28px,5vw,48px);line-height:1.2;margin:12px 0}.welcome p{color:var(--muted);line-height:1.8;max-width:590px}.stats{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}.stat{padding:10px 14px;border-radius:14px;background:#0d1930;border:1px solid var(--line);min-width:100px}.stat small{display:block;color:var(--muted);font-size:11px}.stat b{font-size:20px;color:var(--gold)}.mascots{padding:20px;display:flex;justify-content:center;align-items:center;gap:12px;min-height:260px}.mascot{text-align:center;flex:1}.avatar{width:108px;height:108px;border-radius:34px;margin:auto auto 10px;display:grid;place-items:center;font-size:58px;border:2px solid #ffffff30;box-shadow:inset 0 0 24px #fff2}.noa{background:linear-gradient(145deg,#ffb8df,#d64c9e)}.sky{background:linear-gradient(145deg,#9be4ff,#3978cb)}.mascot b{display:block;letter-spacing:.12em}.mascot small{color:var(--muted)}.section-title{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:34px 0 14px}.section-title h2{margin:0;font-size:23px}.section-title p{margin:0;color:var(--muted);font-size:12px}.map{padding:22px;background:linear-gradient(135deg,#172c4a,#14213a);border:1px solid #3a5078;border-radius:26px;position:relative;overflow:hidden}.map:before{content:"";position:absolute;inset:0;opacity:.2;background-image:radial-gradient(#91b9e9 1px,transparent 1px);background-size:24px 24px;pointer-events:none}.era-grid{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.era{background:linear-gradient(145deg,#2b4267,#1a2d4c);border:1px solid #526b91;border-radius:18px;padding:16px;text-align:left;color:var(--ink);box-shadow:0 5px 0 #0a1428;min-height:112px}.era .emoji{font-size:26px}.era strong{display:block;margin:6px 0}.era small{color:#bdcce2;font-weight:500}.era.active{outline:3px solid var(--gold);background:linear-gradient(145deg,#665535,#34415c)}.content-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}.panel{padding:22px}.panel h3{margin:0 0 12px}.subunits{display:flex;flex-wrap:wrap;gap:9px}.chip{background:#263958;color:#eaf2ff;box-shadow:none;border:1px solid #52698e;padding:9px 12px;border-radius:999px}.chip.selected{background:#ffe0a0;color:#1a2740;border-color:#ffe0a0}.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.level{background:#263958;color:var(--ink);box-shadow:none;border:1px solid #52698e}.level span{display:block;font-size:11px;font-weight:500;opacity:.8}.level.selected{background:linear-gradient(135deg,#ffe39c,#ffbd68);color:#15213b}.primary{width:100%;margin-top:14px;padding:15px;font-size:16px}.note{color:var(--muted);font-size:12px;line-height:1.7}.hidden{display:none!important}.quiz{margin-top:20px}.question{font-size:20px;line-height:1.6;margin:14px 0}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answer{background:#263958;color:var(--ink);box-shadow:none;border:1px solid #52698e;text-align:left}.answer.correct{background:#1d684f}.answer.wrong{background:#873d59}.feedback{min-height:28px;margin-top:12px;font-weight:800}.inputline{display:flex;gap:8px;flex-wrap:wrap}.inputline input{flex:1;min-width:180px;background:#0d1930;border:1px solid #52698e;color:white;padding:12px;border-radius:12px}.footer{color:#8292af;text-align:center;font-size:11px;padding:28px 0 0}
+@media(max-width:760px){header{padding:18px}.hero{grid-template-columns:1fr}.mascots{min-height:190px}.avatar{width:82px;height:82px;font-size:44px}.era-grid{grid-template-columns:repeat(2,1fr)}.content-grid{grid-template-columns:1fr}.wrap{padding:6px 14px 40px}.welcome{padding:23px}.levels{gap:6px}.level{padding:10px 4px;font-size:13px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">HISTORY <span>QUEST</span></div><div class="tag">YOUR ADVENTURE THROUGH TIME</div></div><button class="ghost" id="profileBtn">プロフィール設定</button></header>
+<main class="wrap">
+<section class="hero">
+<div class="welcome"><div class="eyebrow">WELCOME, TIME EXPLORER</div><h1>歴史の世界へ、<br>冒険に出よう。</h1><p>好きな時代から自由にスタート！クイズに挑戦して経験値を集め、歴史の謎を解き明かそう。</p><div class="stats"><div class="stat"><small>LEVEL</small><b id="level">1</b></div><div class="stat"><small>EXP</small><b id="exp">0</b></div><div class="stat"><small>COIN</small><b id="coin">0</b></div></div><button id="continueBtn">冒険をはじめる　→</button></div>
+<div class="mascots"><div class="mascot"><div class="avatar noa">👧🏻</div><b style="color:var(--pink)">NOA</b><small>ノア｜ひらめき担当</small></div><div class="mascot"><div class="avatar sky">👦🏻</div><b style="color:var(--blue)">SKY</b><small>スカイ｜分析担当</small></div></div>
+</section>
+<div class="section-title"><div><h2>🗺️ 歴史の冒険マップ</h2><p>時代を選んで、好きな単元から挑戦しよう。</p></div><span class="tag">ALL ERAS OPEN</span></div>
+<section class="map"><div class="era-grid" id="eras"></div></section>
+<div class="content-grid">
+<section class="panel"><h3>📚 単元を選ぼう</h3><div id="subunits" class="subunits"></div><p class="note" id="unitHint">時代を選ぶと、単元が表示されるよ。</p></section>
+<section class="panel"><h3>⚔️ チャレンジの難易度</h3><div class="levels"><button class="level selected" data-level="basic">基本<span>まずはここから</span></button><button class="level" data-level="standard">標準<span>知識を定着</span></button><button class="level" data-level="applied">応用<span>考えて解く</span></button></div><button class="primary" id="startQuiz">この単元に挑戦！</button><p class="note">各単元の問題は、基本・標準・応用のオリジナル問題を順次追加していくよ。</p></section>
+</div>
+<section class="panel quiz hidden" id="quizPanel"><div class="eyebrow">QUEST CHALLENGE</div><h3 id="quizTitle">基本問題</h3><div class="question" id="question"></div><div class="answers" id="answers"></div><div class="feedback" id="feedback" aria-live="polite"></div><button class="ghost hidden" id="nextQuestion">次の問題へ →</button></section>
+<div class="content-grid">
+<section class="panel"><h3>🤝 友達と冒険</h3><p class="note">友達コードや招待URLでつながる機能、早押し対戦・協力ボスバトルを準備中！</p><div class="inputline"><input id="friendCode" placeholder="友達コードを入力"><button class="ghost" id="friendAdd">追加</button></div><p class="note" id="friendMsg">オンラインで友達とつながる機能は、サーバー連携後に有効になるよ。</p></section>
+<section class="panel"><h3>🏅 冒険の記録</h3><p class="note">単元ごとの挑戦回数と正答率をここに記録していくよ。</p><div id="progressList" class="note">まだ記録はありません。最初のクエストに挑戦しよう！</div></section>
+</div>
+<div class="footer">HISTORY QUEST · LEARN HISTORY, PLAY YOUR STORY</div>
+</main>
+<script>
+const eras=[
+{name:"先史時代",period:"旧石器・縄文・弥生",icon:"🪨",units:["旧石器時代のくらし","縄文時代のくらし","弥生時代と稲作"]},
+{name:"古代国家の形成",period:"古墳・飛鳥・奈良",icon:"🏺",units:["古墳と大和政権","飛鳥時代と改革","奈良時代と律令国家"]},
+{name:"平安時代",period:"貴族と国風文化",icon:"🏯",units:["平安京と貴族","摂関政治","国風文化と武士の登場"]},
+{name:"中世のはじまり",period:"鎌倉時代",icon:"⚔️",units:["鎌倉幕府の成立","武士の政治と社会","元寇と鎌倉幕府の滅亡"]},
+{name:"室町・戦国",period:"室町・戦国時代",icon:"⛩️",units:["室町幕府と応仁の乱","室町文化","戦国大名と天下統一"]},
+{name:"天下統一",period:"安土桃山時代",icon:"🗡️",units:["織田信長の改革","豊臣秀吉の全国統一","桃山文化と海外交流"]},
+{name:"江戸時代",period:"幕藩体制と改革",icon:"🌸",units:["江戸幕府と身分制度","鎖国と外交","産業・文化・三大改革","幕府のゆらぎと開国"]},
+{name:"近代国家へ",period:"明治時代",icon:"🚂",units:["明治維新","文明開化と近代化","自由民権運動と憲法","日清・日露戦争"]},
+{name:"大正・昭和",period:"戦争と戦後の復興",icon:"📻",units:["大正デモクラシー","世界恐慌と日本","第二次世界大戦","戦後改革と高度経済成長"]},
+{name:"現代日本",period:"平成・令和・現在",icon:"🌐",units:["冷戦と日本","平成の日本と世界","令和の社会と課題"]}
+];
+const sample={
+"旧石器時代のくらし":[["旧石器時代の人々が、主に使っていた石器はどれ？",["打製石器","磨製石器","青銅器","鉄器"],0,"石を打ち欠いて作った打製石器が使われたよ。"]],
+"縄文時代のくらし":[["縄文時代の人々のくらしとして正しいものはどれ？",["稲作が全国に広まった","貝塚を残し、狩りや採集を行った","武士が政治を行った","仏教が伝わった"],1,"狩り・採集・漁を行い、貝塚や竪穴住居などの跡が残っているよ。"]],
+"弥生時代と稲作":[["弥生時代に広まった、社会を大きく変えたものは？",["稲作","活版印刷","鉄道","工場制機械工業"],0,"水田での稲作が広まり、むらや身分の差が生まれていったよ。"]],
+"古墳と大和政権":[["大王や豪族の墓として各地につくられたものは？",["貝塚","古墳","城下町","寺院"],1,"大きな古墳は、強い権力を持つ大王や豪族の存在を示しているよ。"]],
+"飛鳥時代と改革":[["聖徳太子が定めたとされる、役人の心構えを示したものは？",["御成敗式目","十七条の憲法","大日本帝国憲法","武家諸法度"],1,"十七条の憲法は、役人の心構えなどを示したものだよ。"]],
+"奈良時代と律令国家":[["奈良時代に都が置かれた場所は？",["平安京","平城京","鎌倉","江戸"],1,"710年に都が平城京へ移されたよ。"]]
+};
+let selectedEra=0,selectedUnit=eras[0].units[0],difficulty="basic",qIndex=0,questions=[];
+let data=JSON.parse(localStorage.getItem("hq-progress")||'{"exp":0,"coin":0,"records":{},"name":""}');
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem("hq-progress",JSON.stringify(data));renderStats();renderProgress()}
+function renderStats(){ $("exp").textContent=data.exp;$("coin").textContent=data.coin;$("level").textContent=Math.floor(data.exp/100)+1}
+function renderProgress(){let entries=Object.entries(data.records);$("progressList").innerHTML=entries.length?entries.map(([k,v])=>k+"：挑戦 "+v.attempts+"回／正解 "+v.correct+"問").join("<br>"):"まだ記録はありません。最初のクエストに挑戦しよう！"}
+function renderEras(){$("eras").innerHTML=eras.map((e,i)=>'<button class="era '+(i===selectedEra?'active':'')+'" data-era="'+i+'"><span class="emoji">'+e.icon+'</span><strong>'+e.name+'</strong><small>'+e.period+'</small></button>').join("");document.querySelectorAll("[data-era]").forEach(b=>b.onclick=()=>{selectedEra=+b.dataset.era;renderEras();renderUnits()})}
+function renderUnits(){$("subunits").innerHTML=eras[selectedEra].units.map(u=>'<button class="chip '+(u===selectedUnit?'selected':'')+'" data-unit="'+u+'">'+u+'</button>').join("");document.querySelectorAll("[data-unit]").forEach(b=>b.onclick=()=>{selectedUnit=b.dataset.unit;renderUnits()});$("unitHint").textContent=eras[selectedEra].name+"から単元を選択中。好きな順番で挑戦できるよ。"}
+document.querySelectorAll("[data-level]").forEach(b=>b.onclick=()=>{difficulty=b.dataset.level;document.querySelectorAll("[data-level]").forEach(x=>x.classList.toggle("selected",x===b))});
+function makeQuestion(){let q=sample[selectedUnit];if(q)return q;return ["この単元について、学ぶときに大切なことはどれ？",["出来事の原因と結果をつなげて考える","年号だけを覚えて理由は考えない","人物名をすべて同じだと考える","資料を見ずに決めつける"],0,"歴史は、出来事の背景・原因・結果をつなげると理解しやすいよ。まずはこの単元の基本事項を確認しよう。"]}
+function start(){questions=[makeQuestion()];qIndex=0;$("quizPanel").classList.remove("hidden");$("quizTitle").textContent=({basic:"基本問題",standard:"標準問題",applied:"応用問題"})[difficulty];showQuestion();$("quizPanel").scrollIntoView({behavior:"smooth",block:"start"})}
+function showQuestion(){let q=questions[qIndex];$("question").textContent=q[0];$("answers").innerHTML=q[1].map((a,i)=>'<button class="answer" data-answer="'+i+'">'+String.fromCharCode(65+i)+". "+a+"</button>").join("");$("feedback").textContent="";$("nextQuestion").classList.add("hidden");document.querySelectorAll("[data-answer]").forEach(b=>b.onclick=()=>answer(+b.dataset.answer))}
+function answer(i){let q=questions[qIndex],ok=i===q[2];document.querySelectorAll("[data-answer]").forEach((b,n)=>{b.disabled=true;if(n===q[2])b.classList.add("correct");else if(n===i)b.classList.add("wrong")});$("feedback").textContent=(ok?"正解！ +20 EXP ✨ ":"おしい！ ")+q[3];let rec=data.records[selectedUnit]||{attempts:0,correct:0};rec.attempts++;if(ok){rec.correct++;data.exp+=20;data.coin+=5}data.records[selectedUnit]=rec;save();$("nextQuestion").classList.remove("hidden");$("nextQuestion").textContent="マップに戻る"}
+$("startQuiz").onclick=start;$("continueBtn").onclick=()=>$("eras").scrollIntoView({behavior:"smooth",block:"center"});$("nextQuestion").onclick=()=>$("quizPanel").classList.add("hidden");
+$("profileBtn").onclick=()=>{let n=prompt("冒険者の名前を入力してね",data.name||"");if(n!==null){data.name=n.trim().slice(0,16);save();$("profileBtn").textContent=data.name?data.name+" さん":"プロフィール設定"}};
+$("friendAdd").onclick=()=>{$("friendMsg").textContent="友達機能はまだ準備中だよ。今はこの画面の学習クイズを試せるよ！"};
+renderEras();renderUnits();renderStats();renderProgress();if(data.name)$("profileBtn").textContent=data.name+" さん";
+</script>
+</body></html>
